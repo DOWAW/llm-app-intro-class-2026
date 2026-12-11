@@ -6,7 +6,7 @@ const statusText = document.getElementById('status');
 const answerArea = document.getElementById('answer');
 const toolResultsArea = document.getElementById('tool-results');
 
-// LLMが呼んだ関数と、DBから読んだ進捗を表で表示する。
+// LLMが呼んだ関数と、DBから読んだゲームの記録を表で表示する。
 function showToolResults(toolResults) {
   toolResultsArea.replaceChildren(); // 前回の表示を消す
   if (toolResults.length === 0) {
@@ -22,7 +22,7 @@ function showToolResults(toolResults) {
 
     const table = document.createElement('table');
     const header = document.createElement('tr');
-    for (const text of ['id', 'やること', '完了']) {
+    for (const text of ['id', 'ゲーム', '状態']) {
       const th = document.createElement('th');
       th.textContent = text;
       header.appendChild(th);
@@ -36,7 +36,7 @@ function showToolResults(toolResults) {
       const task = document.createElement('td');
       task.textContent = row.task;
       const done = document.createElement('td');
-      done.textContent = row.done ? '完了' : '未完了';
+      done.textContent = row.done ? 'クリア済み' : '未クリア';
       tr.appendChild(id);
       tr.appendChild(task);
       tr.appendChild(done);

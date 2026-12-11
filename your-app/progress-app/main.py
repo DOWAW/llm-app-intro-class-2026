@@ -1,4 +1,4 @@
-"""制作の進捗アプリ（SQLite + Function Calling）。
+"""積みゲー管理アプリ（SQLite + Function Calling）。
 
 実行: python main.py
 ブラウザ: ポート8003番
@@ -30,7 +30,7 @@ MODEL = os.getenv('OPENAI_MODEL', 'gpt-6-luna')
 # 起動時にDBを準備する。すでにある進捗は上書きしない。
 init_db(DATABASE)
 
-app = FastAPI(title='制作の進捗アプリ')
+app = FastAPI(title='積みゲー管理アプリ')
 
 
 class Question(BaseModel):

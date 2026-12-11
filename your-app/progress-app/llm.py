@@ -15,8 +15,8 @@ TOOLS = [
     {
         'type': 'function',
         'name': 'get_tasks',
-        'description': 'Webアプリ制作の進捗（id・やること・完了フラグ）を調べる。'
-                       'status は all（全件）・todo（未完了）・done（完了）。',
+        'description': '持っているゲームの記録（id・ゲーム名・クリア済みかどうか）を調べる。'
+                       'status は all（全部）・todo（未クリア＝積んでいる）・done（クリア済み）。',
         'parameters': {
             'type': 'object',
             'properties': {'status': {'type': 'string', 'enum': ['all', 'todo', 'done']}},
@@ -28,10 +28,10 @@ TOOLS = [
     {
         'type': 'function',
         'name': 'add_task',
-        'description': '新しいやることを、未完了で追加する。利用者が追加を頼んだときだけ使う。',
+        'description': '新しいゲームを、未クリアで追加する。利用者が追加を頼んだときだけ使う。',
         'parameters': {
             'type': 'object',
-            'properties': {'task': {'type': 'string', 'description': '追加するやること（100文字以内）'}},
+            'properties': {'task': {'type': 'string', 'description': '追加するゲームの名前（100文字以内）'}},
             'required': ['task'],
             'additionalProperties': False,
         },
@@ -40,12 +40,12 @@ TOOLS = [
     {
         'type': 'function',
         'name': 'set_task_done',
-        'description': 'やることの完了フラグを変える。done が true なら完了、false なら未完了にする。'
+        'description': 'ゲームのクリア状態を変える。done が true ならクリア済み、false なら未クリアにする。'
                        '利用者がidを示して変更を頼んだときだけ使う。',
         'parameters': {
             'type': 'object',
             'properties': {
-                'task_id': {'type': 'integer', 'description': 'やることのid'},
+                'task_id': {'type': 'integer', 'description': 'ゲームのid'},
                 'done': {'type': 'boolean'},
             },
             'required': ['task_id', 'done'],
@@ -57,11 +57,12 @@ TOOLS = [
 
 # LLMへの指示。
 INSTRUCTIONS = (
-    'Webアプリ制作の進捗は、必ず関数の結果だけを根拠にしてください。'
-    '結果にないことは推測しないでください。'
-    '進捗の追加や変更は、利用者がはっきり頼んだときだけ行ってください。'
+    '積みゲー（持っているゲームと、クリア済みかどうか）は、必ず関数の結果だけを根拠にしてください。'
+    '結果にないゲームや情報（発売日や評価など）は推測せず、「登録されていません」と答えてください。'
+    'ゲームの追加やクリア状態の変更は、利用者がはっきり頼んだときだけ行ってください。'
     '複数の関数を呼ぶ必要がある場合は、1つだけ呼んでください。2つ目は呼ばなくてよいです。'
-    '完了フラグを変えるときは、利用者が示したidを使い、idを推測しないでください。'
+    'クリア状態を変えるときは、利用者が示したidを使い、idを推測しないでください。'
+    'idが示されていないときは、変更せずにidを聞き返してください。'
     '日本語で簡潔に回答してください。'
 )
 
